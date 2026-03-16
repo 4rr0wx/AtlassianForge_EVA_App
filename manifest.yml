@@ -1,0 +1,26 @@
+modules:
+  jira:globalPage:
+    - key: eva-dashboard-page
+      resource: main
+      resolver:
+        function: resolver
+      title: EVA Dashboard
+      layout: basic
+
+functions:
+  - key: resolver
+    handler: index.handler
+
+resources:
+  - key: main
+    path: static/hello-world/build
+
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs18.x

@@ -1,0 +1,148 @@
+/* ── Reset & Base ───────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-primary:    #0052cc;
+  --color-primary-lt: #deebff;
+  --color-success:    #00875a;
+  --color-success-lt: #e3fcef;
+  --color-warning:    #ff991f;
+  --color-warning-lt: #fffae6;
+  --color-danger:     #de350b;
+  --color-danger-lt:  #ffebe6;
+  --color-neutral:    #6b778c;
+  --color-neutral-lt: #f4f5f7;
+  --color-text:       #172b4d;
+  --color-text-subtle:#5e6c84;
+  --color-border:     #dfe1e6;
+  --color-surface:    #ffffff;
+  --color-bg:         #f4f5f7;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(9,30,66,.12), 0 0 1px rgba(9,30,66,.08);
+  --shadow-md: 0 3px 8px rgba(9,30,66,.15), 0 0 1px rgba(9,30,66,.1);
+  --shadow-lg: 0 8px 24px rgba(9,30,66,.2),  0 0 1px rgba(9,30,66,.1);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Layout Utilities ────────────────────────────────────────────────────── */
+.flex        { display: flex; }
+.flex-col    { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2       { gap: 8px; }
+.gap-4       { gap: 16px; }
+.gap-6       { gap: 24px; }
+.flex-1      { flex: 1; }
+.flex-wrap   { flex-wrap: wrap; }
+
+.p-2  { padding: 8px; }
+.p-4  { padding: 16px; }
+.p-6  { padding: 24px; }
+.px-4 { padding-left: 16px; padding-right: 16px; }
+.py-2 { padding-top: 8px; padding-bottom: 8px; }
+.mt-2 { margin-top: 8px; }
+.mt-4 { margin-top: 16px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-4 { margin-bottom: 16px; }
+
+.text-sm   { font-size: 12px; }
+.text-base { font-size: 14px; }
+.text-lg   { font-size: 16px; }
+.text-xl   { font-size: 20px; }
+.text-2xl  { font-size: 24px; }
+.font-bold  { font-weight: 600; }
+.font-semibold { font-weight: 500; }
+.text-subtle { color: var(--color-text-subtle); }
+.text-center { text-align: center; }
+
+.w-full  { width: 100%; }
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background .15s, box-shadow .15s;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn-primary:hover { background: #0065ff; box-shadow: var(--shadow-sm); }
+
+.btn-subtle {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+.btn-subtle:hover { background: var(--color-neutral-lt); }
+
+/* ── Badges ─────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.badge-success { background: var(--color-success-lt); color: var(--color-success); }
+.badge-warning { background: var(--color-warning-lt); color: #974f0c; }
+.badge-danger  { background: var(--color-danger-lt);  color: var(--color-danger);  }
+.badge-neutral { background: var(--color-neutral-lt); color: var(--color-neutral); }
+
+/* ── Spinner ────────────────────────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  width: 32px; height: 32px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
